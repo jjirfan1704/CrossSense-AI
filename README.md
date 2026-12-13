@@ -103,7 +103,7 @@ See [AUDIT.md](AUDIT.md) for the original pipeline review and [PRESENTATION.md](
 
 ## Review demo
 
-1. Open the overview and check each module's model status.
+1. Open Plant overview and select an asset in Signal replay.
 2. Select a fan section and compare a labeled normal and anomalous development WAV, then show source and target evaluation side by side.
 3. Select a bearing snapshot and explain the channel features, chronological split and persistent alarm.
 4. Open the CNC full archive view and select a machine, run and cutting interval. Compare the saved detector scores with held-out metrics. The controller CSV upload mode supports the original controller model.
@@ -117,12 +117,18 @@ See [AUDIT.md](AUDIT.md) for the original pipeline review and [PRESENTATION.md](
 - [MSM Milling dataset on Kaggle](https://www.kaggle.com/datasets/manufuturetoday/multi-sensor-for-metal-milling-anomaly)
 - [MSM Milling data descriptor](https://doi.org/10.1038/s41597-026-07255-7)
 
-## Plant Health Dashboard & Verification Outputs
+## Monitoring console
 
-- **Unified Plant Health & Predictive Maintenance (`src/plant_health.py` & `dashboard.py`):**
-  - Computes a normalized `0–100%` Health Index, status (`Healthy` / `Warning` / `Critical`), and maintenance recommendations across all three machines.
-  - Audited snapshot: **Fan `100.0%` (`Healthy`)**, **Bearing `49.4%` (`Critical`)**, **CNC `91.2%` (`Warning`)**.
-  - Includes a **Live Replay Simulator** (120 chronological windows per machine), **Sensor/Frequency Explainability**, **Shift Report Export** (Markdown & CSV), and **Slack Alert Dispatch**.
+Choose Fan acoustics, Bearing vibration, or CNC milling from Home. The CNC workspace opens an archived example using the included feature table.
+
+The plant overview summarizes archived evaluations for one identified series per asset.
+The replay chart shows detector scores, thresholds, and flagged records. Bearing snapshots
+follow chronological order. Fan examples retain evaluation order, and CNC intervals are
+grouped by run. The health index is a heuristic derived from the final replay window.
+
+Open a machine workspace to analyze an input or view model evaluation. Reports and Slack
+are available from Maintenance review on the plant overview.
+
 - **Full Model Verification (`python -m src.verify_models`):**
   - Fan: `section 00/01/02` × `neighbors` & `covariance` — **Verified**
   - Bearing: `covariance` & `isolation` — **Verified**
